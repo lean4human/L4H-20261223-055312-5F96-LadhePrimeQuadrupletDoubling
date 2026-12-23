@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exceptional start five remains in the ordered population but has fewer than four predecessors.",
+      "clause": "start",
+      "conclusion": "The existential witness represented by a nonempty window is itself a genuine quadruplet start.",
+      "definitions": "A valid start has prime translates at the four source offsets.",
+      "dependencies": "The definition is identical to the external primality predicate and the checked rank equivalence applies.",
+      "hypotheses": "Every base in the conjecture must actually satisfy the predicate.",
+      "nonvacuity": "The fifth base eight hundred twenty-one and its successor one thousand four hundred eighty-one witness the first eligible instance.",
+      "quantifiers": "The quadruplet predicate applies to all natural base and candidate starts.",
+      "scope_and_credit": "Line five gives the four translates and the Ladhe paper distinguishes its regular chain from the earlier start five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A candidate equal to the doubled endpoint is excluded and no separate bound is imposed on its last member.",
+      "clause": "upper",
+      "conclusion": "The proposed existence means some first member lies strictly below this doubled endpoint.",
+      "definitions": "The range expression implements a strict upper bound on the candidate first member.",
+      "dependencies": "The independently verified set equality establishes exact strict upper membership in the external formulation.",
+      "hypotheses": "Each eligible base has four prime translates and at least four preceding such starts.",
+      "nonvacuity": "For the first eligible base the endpoint is one thousand six hundred fifty-eight and the next start is one thousand four hundred eighty-one.",
+      "quantifiers": "For every eligible base the count includes candidates below twice its last member.",
+      "scope_and_credit": "The OEIS definition and the last question of Ladhe Remark 3 concern first members; the whole-quadruplet observation is stronger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the last member is excluded, and the earliest exceptional overlap with start five lies outside the conjecture range.",
+      "clause": "lower",
+      "conclusion": "A positive cardinality supplies a subsequent quadruplet start beyond the base’s top member.",
+      "definitions": "The filter requires the start predicate and strictly greater than the last member of the base.",
+      "dependencies": "Strict lower membership is preserved by the Lean bridge; the residue-class fact follows from the three small prime moduli.",
+      "hypotheses": "Regular starts above five are congruent to eleven modulo thirty, and hence distinct consecutive ones differ by at least thirty.",
+      "nonvacuity": "At the first eligible base eight hundred twenty-one, one thousand four hundred eighty-one strictly exceeds eight hundred twenty-nine.",
+      "quantifiers": "Every candidate counted for every eligible base must begin strictly after that base ends.",
+      "scope_and_credit": "The lower endpoint is stated on line five and the paper uses the top member as the lower boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fifth start has exactly four predecessors; a finite exhausted list cannot make the ranked conjecture vacuous.",
+      "clause": "base",
+      "conclusion": "Each genuine source index corresponds to its unique base and conversely, as proved in Lean.",
+      "definitions": "The target uses the number of strictly smaller starts to express its one-based source index.",
+      "dependencies": "The kernel-checked rank recovery and indexed equivalence theorems establish both directions, including infinitude implied by the conjecture.",
+      "hypotheses": "The base must exist as a quadruplet start; no infinitude assumption is added to the proposition.",
+      "nonvacuity": "The first five starts are independently enumerated and the Lean proof checks existence of a start with at least four predecessors.",
+      "quantifiers": "The universal base variable ranges over every genuine natural quadruplet start satisfying the rank threshold.",
+      "scope_and_credit": "The source identifies the base through A007530, and Definition 1 in the paper explains the shifted regular-chain index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fourth start is excluded, and the fifth is included; there is no terminal index or assumed infinite list.",
+      "clause": "index",
+      "conclusion": "The rank threshold corresponds exactly to all existing source indices at least five.",
+      "definitions": "The finite filter over naturals below the base has card equal to its zero-based rank.",
+      "dependencies": "The Nat.count and Nat.nth identities and the checked fifth-start witness establish the exact threshold equivalence.",
+      "hypotheses": "The first conjecture index is five in the source’s one-based numbering.",
+      "nonvacuity": "The independent enumeration gives the fifth base, and the Lean equivalence proves that the conjecture itself forces unboundedly many starts.",
+      "quantifiers": "The antecedent requires at least four strictly smaller genuine starts for every universally quantified base.",
+      "scope_and_credit": "Line eight gives the index threshold and the coauthors’ fourth regular-chain index is the same base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible base has count one, and the proposition extends beyond all finite checked data.",
+      "clause": "count",
+      "conclusion": "Every such base has a strictly subsequent prime quadruplet start before twice its last member.",
+      "definitions": "The inequality on the natural cardinality is equivalent to existence of at least one window member.",
+      "dependencies": "The independent Lean equivalence connects this exact unbounded target to the external indexed conjecture without assuming its truth.",
+      "hypotheses": "The antecedents require genuine primality and sufficient rank, while the candidate must satisfy both strict bounds.",
+      "nonvacuity": "All 102946 windows from index five through 102950 were independently found positive, and the infinite proposition remains open.",
+      "quantifiers": "The conclusion requires a nonempty window for every eligible base without an upper bound on the base.",
+      "scope_and_credit": "The conjectural part of line eight and the earlier coauthors’ doubling question are retained with their proper credits.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "075184e349717942d56001a957ac0d047516cc5aadac66b276adccf05ee41808",
+  "repository": "lean4human/L4H-20261223-055312-5F96-LadhePrimeQuadrupletDoubling",
+  "reviewer_operation": "site-review-Nm11tS0AGr_kckGCsSUJxEtimKGSeSf8QuQ-H0X_pDc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six audits cover the two open endpoints, exact four-prime start predicate, genuine base and rank threshold, and universal nonemptiness conclusion. Both the fixed paper and OEIS version are identified with the index shift and prior authorship. The independently compiled bidirectional rank theorem deals with possible finite exhaustion without adding an assumption of infinite prime quadruplets. It confirms exact correspondence to the existing indexed statement. The full unbounded question is represented and remains unresolved.",
+  "source_digest": "e09131c734254ac6a90cb47ab1e720da72b4c981a8da2b77f7a6056643737a17",
+  "target_id": "proposition"
+}

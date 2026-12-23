@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "prime quadruplets (q, q+2, q+6, q+8)",
+      "id": "start",
+      "lean_fragment": "Nat.Prime q ∧ Nat.Prime (q + 2) ∧ Nat.Prime (q + 6) ∧ Nat.Prime (q + 8)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "strictly between p+8 and 2*(p+8)",
+      "id": "upper",
+      "lean_fragment": "Finset.range (2 * (p + 8))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q strictly between p+8 and 2*(p+8)",
+      "id": "lower",
+      "lean_fragment": "p + 8 < q ∧ quadStart q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p = A007530(n)",
+      "id": "base",
+      "lean_fragment": "∀ p : ℕ, quadStart p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all n >= 5",
+      "id": "index",
+      "lean_fragment": "4 ≤ ((Finset.range p).filter quadStart).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) >= 1",
+      "id": "count",
+      "lean_fragment": "1 ≤ (quadWindow p).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c29d3a5960f097c1c6a5c9a4d0d81521a2d46a9",
+  "reading": {
+    "en": {
+      "contribution": "The question gives a size bound for the next start from the fifth quadruplet onward. Even an infinite supply of quadruplets would leave the size of successive gaps undetermined.",
+      "credit": "Shubham Ladhe, Saloni Ladhe and Pankaj Ladhe asked the doubling question in Remark 3 of version 16, October 21, 2026. Pankaj Ladhe recorded the counting formulation in OEIS A401787 on November 5, 2026. Open Math Agents credits gblacher2 for its Lean statement.",
+      "motivation": "After the last observed empty interval, does every such interval contain another start?",
+      "statement": "Call $p$ a start if $p,p+2,p+6,p+8$ are all prime. List the starts in increasing order as $p_1,p_2,\\ldots$ for as long as they exist, beginning with $5,11,101,191,821$. For each existing $p_n$ define\n$$a(n)=\\#\\{q:q\\text{ is a start},\\ p_n+8<q<2(p_n+8)\\}.$$\n\nIs $a(n)\\ge1$ at every start with $n\\ge5$? Equivalently, whenever a start $p$ has at least four smaller starts, must there be a start $q$ with $p+8<q<2(p+8)$?",
+      "title": "The Ladhe coauthors’ doubling question for prime quadruplet starts"
+    },
+    "zh": {
+      "contribution": "猜想从第五个四元组起限制下一个首项的大小。即使四元组有无穷多个，仍需控制相邻首项之间的距离。",
+      "credit": "Shubham Ladhe、Saloni Ladhe 和 Pankaj Ladhe 在 2026 年 10 月 21 日第十六版论文的备注 3 中提出倍增问题。Pankaj Ladhe 于 11 月 5 日在 OEIS A401787 记录了计数形式。Open Math Agents 将 Lean 陈述署名给 gblacher2。",
+      "motivation": "最后一次观察到空区间之后，每个这样的区间是否都有新的首项？",
+      "statement": "若 $p,p+2,p+6,p+8$ 均为素数，就称 $p$ 为一个素数四元组的首项。将所有这样的首项按递增顺序编号为 $p_1,p_2,\\ldots$，前五项为 $5,11,101,191,821$。对每个存在的 $p_n$ 定义\n$$a(n)=\\#\\{q:q\\text{ 是首项},\\ p_n+8<q<2(p_n+8)\\}.$$\n\n是否对所有下标 $n\\ge5$ 的首项都有 $a(n)\\ge1$？等价地，若首项 $p$ 之前至少还有四个首项，是否必有首项 $q$ 满足 $p+8<q<2(p+8)$？",
+      "title": "Ladhe 三位合著者关于倍增区间内素数四元组首项的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-055312-5F96-LadhePrimeQuadrupletDoubling",
+  "review_scope": {
+    "boundary_cases": "Counting strictly smaller starts expresses the one-based rank condition without assuming infinitude. Five known starts suffice to make the condition nonempty. If the list ended, its last start would have an empty interval.",
+    "correspondence": {
+      "conclusion": "At least one later start is in the open interval.",
+      "correspondence": "Filtering natural numbers below twice the top member gives the strict upper endpoint. The filter uses a strict lower endpoint and simultaneous primality of the four offsets. Each starting integer contributes at most once. Counting strictly smaller starts expresses the one-based rank condition without assuming infinitude. Five known starts suffice to make the condition nonempty. If the list ended, its last start would have an empty interval.",
+      "definitions": "The index begins at $1$. Only the first member $q$ of a counted quadruplet must lie in the open interval. No upper bound is imposed on $q+8$ separately.",
+      "hypotheses": "The input is a start preceded by at least four starts.",
+      "reviewer": "site-review-Nm11tS0AGr_kckGCsSUJxEtimKGSeSf8QuQ-H0X_pDc",
+      "scope": "Counting strictly smaller starts expresses the one-based rank condition without assuming infinitude. Five known starts suffice to make the condition nonempty. If the list ended, its last start would have an empty interval.",
+      "source_statement": "Call $p$ a start if $p,p+2,p+6,p+8$ are all prime. List the starts in increasing order as $p_1,p_2,\\ldots$ for as long as they exist, beginning with $5,11,101,191,821$. For each existing $p_n$ define\n$$a(n)=\\#\\{q:q\\text{ is a start},\\ p_n+8<q<2(p_n+8)\\}.$$\n\nIs $a(n)\\ge1$ at every start with $n\\ge5$? Equivalently, whenever a start $p$ has at least four smaller starts, must there be a start $q$ with $p+8<q<2(p+8)$?"
+    },
+    "dependencies": "Natural primes, strict inequalities, finite counts and ordered natural ranks.",
+    "domains": "The index begins at $1$. Only the first member $q$ of a counted quadruplet must lie in the open interval. No upper bound is imposed on $q+8$ separately.",
+    "nonvacuity": "The fifth start is 821, and 1481 lies strictly between 829 and 1658.",
+    "preparer": "site-publication-1c29d3a5960f097c1c6a5c9a4d0d81521a2d46a9",
+    "reviewer": "site-review-Nm11tS0AGr_kckGCsSUJxEtimKGSeSf8QuQ-H0X_pDc",
+    "source_sha256": "e09131c734254ac6a90cb47ab1e720da72b4c981a8da2b77f7a6056643737a17",
+    "target_digest": "04a3caa8c9160b300df20d985537bae0f00737a9bf6fc9a77b6ba81f60b0ec34"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shubham Ladhe",
+      "Saloni Ladhe",
+      "Pankaj Ladhe"
+    ],
+    "locator": "OEIS A401787, revision 9, lines 5 and 8, interval and conjecture beginning at the fifth start",
+    "path": "README.md",
+    "prior_credit": "Shubham Ladhe, Saloni Ladhe and Pankaj Ladhe asked the doubling question in Remark 3 of version 16, October 21, 2026. Pankaj Ladhe recorded the counting formulation in OEIS A401787 on November 5, 2026. Open Math Agents credits gblacher2 for its Lean statement.",
+    "revision": "1c29d3a5960f097c1c6a5c9a4d0d81521a2d46a9",
+    "sha256": "e09131c734254ac6a90cb47ab1e720da72b4c981a8da2b77f7a6056643737a17"
+  },
+  "source_digest": "e09131c734254ac6a90cb47ab1e720da72b4c981a8da2b77f7a6056643737a17",
+  "sources": {
+    "README.md": {
+      "sha256": "e09131c734254ac6a90cb47ab1e720da72b4c981a8da2b77f7a6056643737a17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.Data.Finset.Card\n\ndef quadStart (q : ℕ) : Prop :=\n  Nat.Prime q ∧ Nat.Prime (q + 2) ∧ Nat.Prime (q + 6) ∧ Nat.Prime (q + 8)\n\nopen scoped Classical\n\nnoncomputable def quadWindow (p : ℕ) : Finset ℕ :=\n  (Finset.range (2 * (p + 8))).filter (fun q => p + 8 < q ∧ quadStart q)\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, quadStart p → 4 ≤ ((Finset.range p).filter quadStart).card →\n    1 ≤ (quadWindow p).card\n",
+    "state": "preparing",
+    "target_digest": "04a3caa8c9160b300df20d985537bae0f00737a9bf6fc9a77b6ba81f60b0ec34"
+  },
+  "target_id": "proposition"
+}
